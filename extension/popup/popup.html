@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voxil</title>
+  <link rel="stylesheet" href="./popup.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <h1 class="logo">Voxil</h1>
+      <span class="tagline">AI Job Assistant</span>
+    </header>
+
+    <!-- Settings Prompt (shown when no API key) -->
+    <div id="settings-prompt" class="card hidden">
+      <p class="text-muted">Configure your OpenRouter API key to get started.</p>
+      <button id="open-settings" class="btn btn-primary">Open Settings</button>
+    </div>
+
+    <!-- Where to use -->
+    <div id="where-to-use" class="card">
+      <h2 class="section-title">Where to use Voxil</h2>
+      <ol class="steps-list">
+        <li>Go to <strong>linkedin.com/jobs</strong> and <strong>search</strong> for a role</li>
+        <li>Or open a <strong>single job posting</strong> (linkedin.com/jobs/view/...)</li>
+        <li>Come back here, paste your resume, and click <strong>Find Jobs on Page</strong></li>
+      </ol>
+      <p class="text-muted" style="margin-top:10px;font-size:12px">
+        Voxil works on search results and job detail pages — not the LinkedIn jobs homepage.
+      </p>
+    </div>
+
+    <!-- Resume Section -->
+    <section id="resume-section" class="card">
+      <h2 class="section-title">Your Resume</h2>
+      <div id="resume-status" class="text-muted">No resume loaded</div>
+      <textarea id="resume-input" class="input-area" placeholder="Paste your resume text here..." rows="6"></textarea>
+      <div class="btn-row">
+        <button id="save-resume" class="btn btn-primary">Save Resume</button>
+        <button id="clear-resume" class="btn btn-secondary">Clear</button>
+      </div>
+    </section>
+
+    <!-- Actions -->
+    <section id="actions-section" class="card">
+      <h2 class="section-title">Job Search</h2>
+      <div class="btn-row">
+        <button id="scrape-jobs" class="btn btn-primary">Find Jobs on Page</button>
+      </div>
+      <p class="text-muted" style="margin-top:8px;font-size:12px">
+        Click a job to tailor &amp; review. Click "Email Recruiter" in the overlay to compose.
+      </p>
+    </section>
+
+    <!-- Job Results -->
+    <section id="jobs-section" class="card hidden">
+      <h2 class="section-title">Matched Jobs</h2>
+      <div id="jobs-list" class="jobs-list"></div>
+    </section>
+
+    <!-- Loading -->
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <span id="loading-text">Processing...</span>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script type="module" src="./popup.js"></script>
+</body>
+</html>

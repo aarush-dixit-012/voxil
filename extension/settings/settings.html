@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voxil Settings</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0f0f1a;
+      color: #e0e0ff;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      padding: 32px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    h1 { font-size: 24px; color: #818cf8; margin-bottom: 8px; }
+    .subtitle { color: #6b7280; margin-bottom: 32px; }
+    .card {
+      background: #16162a;
+      border: 1px solid #1e1e3a;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #a5b4fc;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      color: #9ca3af;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+    input[type="text"], input[type="password"], select {
+      width: 100%;
+      padding: 10px 12px;
+      background: #0f0f1a;
+      border: 1px solid #2a2a4a;
+      border-radius: 6px;
+      color: #e0e0ff;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.15);
+    }
+    .hint {
+      color: #6b7280;
+      font-size: 12px;
+      margin-top: -12px;
+      margin-bottom: 16px;
+    }
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: #6366f1; color: white; }
+    .btn-primary:hover { background: #5558e6; }
+    .btn-danger { background: #2a1a1a; color: #f87171; }
+    .btn-danger:hover { background: #3a2a2a; }
+    .btn-row { display: flex; gap: 12px; }
+    #status { margin-top: 16px; font-size: 13px; }
+    .status-success { color: #4ade80; }
+    .status-error { color: #f87171; }
+  </style>
+</head>
+<body>
+  <h1>Voxil Settings</h1>
+  <p class="subtitle">Configure your AI job application assistant</p>
+
+  <div class="card">
+    <h2>OpenRouter API</h2>
+    <label for="api-key">API Key</label>
+    <input type="password" id="api-key" placeholder="sk-or-v1-..." />
+    <p class="hint">Get your key at <a href="https://openrouter.ai/keys" target="_blank" style="color: #818cf8;">openrouter.ai/keys</a></p>
+
+    <label for="model">Model</label>
+    <input type="text" id="model" list="model-suggestions" placeholder="openrouter/auto" />
+    <datalist id="model-suggestions">
+      <option value="openrouter/auto" />
+      <option value="anthropic/claude-sonnet-4" />
+      <option value="anthropic/claude-haiku-4" />
+      <option value="openai/gpt-4o-mini" />
+      <option value="openai/gpt-4o" />
+      <option value="google/gemini-2.0-flash" />
+      <option value="google/gemini-2.5-flash" />
+      <option value="meta-llama/llama-3.3-70b-instruct" />
+      <option value="deepseek/deepseek-chat" />
+    </datalist>
+    <p class="hint">Type a model name or pick from suggestions. Changes apply immediately.</p>
+  </div>
+
+  <div class="card">
+    <h2>Email Lookup</h2>
+    <p class="hint">Recruiter emails are found by scraping the company website. No API key needed.</p>
+  </div>
+
+  <div class="card">
+    <h2>Data</h2>
+    <div class="btn-row">
+      <button id="clear-all" class="btn btn-danger">Clear All Data</button>
+    </div>
+    <p class="hint">Removes your resume, API key, and all settings from local storage.</p>
+  </div>
+
+  <div class="btn-row">
+    <button id="save" class="btn btn-primary">Save Settings</button>
+  </div>
+
+  <div id="status"></div>
+
+  <script type="module" src="./settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+/* Voxil Content Script Styles */
+/* Minimal styles — most UI is in the review overlay */
+
+.voxil-highlight {
+  outline: 2px solid #6366f1 !important;
+  outline-offset: 2px;
+}
