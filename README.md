@@ -7,4 +7,4 @@ AI agent for linkedin
 git clone https://github.com/aarush-dixit-012/voxil
 ```
 2. Enable developer mode in chrome extensions
-3. Load dist folder as unpacked.
+3. Load extension/dist folder as unpacked.
